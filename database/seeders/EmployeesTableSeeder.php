@@ -16,7 +16,7 @@ class EmployeesTableSeeder extends Seeder
         DB::table('employee')->insert([
             'id'=>1,
             'name'=>'中墳',
-            'password'=>bcrypt('user12pass'),
+            'password'=>'user12pass',
             'role'=>'accounting',
             'created_at'=>now(),
             'updated_at'=>now()
@@ -25,7 +25,7 @@ class EmployeesTableSeeder extends Seeder
         DB::table('employee')->insert([
             'id'=>2,
             'name'=>'やまだ',
-            'password'=>bcrypt('user1pass'),
+            'password'=>'user1pass',
             'role'=>'general',
             'created_at'=>now(),
             'updated_at'=>now()
@@ -34,7 +34,7 @@ class EmployeesTableSeeder extends Seeder
         DB::table('employee')->insert([
             'id'=>3,
             'name'=>'田中',
-            'password'=>bcrypt('user2pass'),
+            'password'=>'user2pass',
             'role'=>'accounting',
             'created_at'=>now(),
             'updated_at'=>now()

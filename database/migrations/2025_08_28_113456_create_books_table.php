@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('author')->comment('著者'); //著者
             $table->string('publisher')->comment('出版社'); //出版社
             $table->timestamps(); //作成日・更新日
-            $table->softDeletes();//削除フラグ
+            $table->softDeletes()->comment('論理削除');//論理削除
         });
     }
 

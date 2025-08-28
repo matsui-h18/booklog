@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('employee', function (Blueprint $table) {
-            $table->bigInteger('id')->primary()->comment('社員ID（PK）');
+        Schema::create('employees', function (Blueprint $table) {
+            $table->id('id')->primary()->comment('社員ID（PK）');
             $table->string('name')->comment('社員名');
             $table->string('password')->comment('パスワード');
             $table->string('role')->comment('権限（general/accounting）');
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('employee');
+        Schema::dropIfExists('employees');
     }
 };

@@ -25,4 +25,12 @@ class DbController extends Controller
             return redirect('/');
         }
     }
+    
+    public function create(){
+        return view('db.create');
+    }
+    
+    public function store(Request $req){
+        return view('db.store');
+    }
 }

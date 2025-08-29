@@ -1,0 +1,39 @@
+/* 全体のフォントと背景色を統一 */
+body {
+font-family: 'Helvetica', 'Arial', sans-serif;
+background-color: #f8f9fa;
+color: #333;
+}
+
+/* ヘッダーのスタイル */
+header {
+background-color: #343a40;
+color: white;
+padding: 10px 20px;
+}
+
+/* ボタンの余白と統一感 */
+button {
+margin-right: 10px;
+padding: 8px 16px;
+}
+
+/* フォームの入力欄の余白 */
+input,
+select,
+textarea {
+margin-bottom: 15px;
+}
+
+/* テーブルの見た目を整える */
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+th,
+td {
+border: 1px solid #dee2e6;
+padding: 8px;
+text-align: left;
+}

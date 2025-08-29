@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DbController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\BookController;
 
 Route::get('/', function () {
@@ -9,6 +10,9 @@ Route::get('/', function () {
 });
 
 Route::post('/home',[DbController::class,'home']);
+
+Route::post('/post',[CommentController::class,'post']);
+Route::post('/postcheck',[CommentController::class,'postcheck']);
 
 Route::get('/bookIndex',[BookController::class,'index']);
 Route::post('/bookSave',[BookController::class,'save'])->name('bookSave');

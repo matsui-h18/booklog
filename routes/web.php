@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DbController;
+use App\Http\Controllers\CommentController;
 
 Route::get('/', function () {
     return view('login');
@@ -9,5 +10,5 @@ Route::get('/', function () {
 
 Route::post('/home',[DbController::class,'home']);
 
-Route::get('db/create',[DbController::class,'create']);
-Route::post('db/store',[DbController::class,'store']);
+Route::post('/post',[CommentController::class,'post']);
+Route::post('/postcheck',[CommentController::class,'postcheck']);

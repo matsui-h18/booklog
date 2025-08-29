@@ -16,6 +16,7 @@ class CommentsTableSeeder extends Seeder
             'id' => 1,
             'user_id' => 1,
             'content' => 'とても参考になりました！',
+            'rating' => 5,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -23,6 +24,7 @@ class CommentsTableSeeder extends Seeder
             'id' => 2,
             'user_id' => 2,
             'content' => '面白い記事ですね。',
+            'rating' => 2,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -30,6 +32,7 @@ class CommentsTableSeeder extends Seeder
             'id' => 3,
             'user_id' => 1,
             'content' => 'また読みたいです。',
+            'rating' => 4,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

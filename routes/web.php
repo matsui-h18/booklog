@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DbController;
+use App\Http\Controllers\BookController;
 
 Route::get('/', function () {
     return view('login');
@@ -9,5 +10,7 @@ Route::get('/', function () {
 
 Route::post('/home',[DbController::class,'home']);
 
-Route::get('db/create',[DbController::class,'create']);
-Route::post('db/store',[DbController::class,'store']);
+Route::get('/bookIndex',[BookController::class,'index']);
+Route::post('/bookSave',[BookController::class,'save'])->name('bookSave');
+Route::put('/books/{id}', [BookController::class, 'update'])->name('bookUpdate');
+Route::get('/bookCheck',[BookController::class,'bookCheck'])->name('bookCheck');

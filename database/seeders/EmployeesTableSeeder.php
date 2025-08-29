@@ -13,7 +13,7 @@ class EmployeesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('employee')->insert([
+        DB::table('employees')->insert([
             'id'=>1,
             'name'=>'中墳',
             'password'=>'user12pass',
@@ -22,7 +22,7 @@ class EmployeesTableSeeder extends Seeder
             'updated_at'=>now()
         ]);
 
-        DB::table('employee')->insert([
+        DB::table('employees')->insert([
             'id'=>2,
             'name'=>'やまだ',
             'password'=>'user1pass',
@@ -31,7 +31,7 @@ class EmployeesTableSeeder extends Seeder
             'updated_at'=>now()
         ]);
 
-        DB::table('employee')->insert([
+        DB::table('employees')->insert([
             'id'=>3,
             'name'=>'田中',
             'password'=>'user2pass',

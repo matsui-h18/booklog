@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Employee;
+use App\Models\Book;
+use App\Models\Comment;
 
 class DbController extends Controller
 {
@@ -33,4 +35,19 @@ class DbController extends Controller
     public function store(Request $req){
         return view('db.store');
     }
+
+    public function bookshow()
+{
+    $books = \App\Models\Book::all();
+    return view('bookShow', compact('books'));
+}
+
+public function bookdetail($id)
+{
+    $book = \App\Models\Book::findOrFail($id);
+    $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
+    return view('bookDetail', compact('book', 'comments'));
+}
+
+
 }

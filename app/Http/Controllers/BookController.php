@@ -68,5 +68,18 @@ class BookController extends Controller
         // 書籍登録完了ページへリダイレクト
         return redirect()->route('bookCheck', $book->id)->with('success', '書籍が正常に更新されました。');
     }
+    
+    public function bookShow()
+    {
+        $books = \App\Models\Book::all();
+        return view('bookShow', compact('books'));
+    }
+    
+    public function bookDetail($id)
+    {
+        $book = \App\Models\Book::findOrFail($id);
+        $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
+        return view('bookDetail', compact('book', 'comments'));
+    }
 }
 

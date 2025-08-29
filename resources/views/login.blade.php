@@ -8,15 +8,18 @@
 <body>
     <h1>ログイン</h1>
 
-    <form method="POST" action="/home">
+    <form method="POST" action="/login">
         @csrf
         <label>社員番号:</label><br>
-        <input type="text" name="id" value="{{ old('id') }}"><br><br>
+        <input type="text" name="id"><br>
 
         <label>パスワード:</label><br>
-        <input type="password" name="password"><br><br>
+        <input type="password" name="password"><br>
 
         <button type="submit">ログイン</button>
     </form>
+    @if($errors->any())
+        <p style="color:red;">{{ $errors->first() }}</p>
+    @endif
 </body>
 </html>

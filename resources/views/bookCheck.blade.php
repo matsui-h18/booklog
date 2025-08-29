@@ -24,7 +24,7 @@
         <strong>登録日:</strong> {{ $book->created_at->format('Y年m月d日 H:i') }}
     </div>
     <br>
-    <a href="/">Topページに戻る</a>
+    <a href="/home">Topページに戻る</a>
 </form>
 </body>
 </html>

@@ -1,15 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DbController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\AuthController;
 
-Route::get('/', function () {
-    return view('login');
-});
+/**
+ * ログイン認証とホーム
+ */
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/home', [AuthController::class, 'home']);
+Route::get('/logout', [AuthController::class, 'logout']);
 
-Route::post('/home',[DbController::class,'home']);
 
 Route::post('/post',[CommentController::class,'post']);
 Route::post('/postcheck',[CommentController::class,'postcheck']);

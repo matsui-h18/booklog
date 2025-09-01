@@ -38,10 +38,22 @@
 <hr>
 <h2>コメント一覧</h2>
 
+@if ($comments->isEmpty())
     <p>コメントはまだありません。</p>
+@else
+    <ul class="list-group">
+        @foreach ($comments as $comment)
+            <li class="list-group-item">
+                <strong>評価: {{ $comment->rating }} / 5</strong><br>
+                {{ $comment->comment_text }}<br>
+                <small class="text-muted">投稿日: {{ $comment->create_at }}</small>
+            </li>
+        @endforeach
+    </ul>
+@endif
 
 <br>
-<a href="{{ url('/books/' . $book->id . '/comment') }}" class="btn btn-primary">コメントを書く</a>
+<a href="{{ url('/post') }}" class="btn btn-primary">コメントを書く</a>
 <hr>
 <a href="{{ url('/books') }}" class="btn btn-secondary">← 書籍一覧に戻る</a>
 

@@ -16,7 +16,7 @@ return new class extends Migration
             
             $table->unsignedBigInteger('book_id')->comment('書籍ID');
             $table->unsignedBigInteger('employee_id')->comment('社員ID');
-            
+        
             $table->string('comment_text', 1000)->comment('コメント本文');
             $table->tinyInteger('rating')->default(0)->comment('おすすめ度（0〜5）');
             $table->dateTime('create_at')->comment('登録日時');

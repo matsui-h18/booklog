@@ -25,7 +25,7 @@
         </span>
     </div>
     <div style="margin-top:20px;">
-        <form action="/home2" method="get">
+        <form action="{{ url('/home') }}" method="get">
             <button type="submit">Topに戻る</button>
         </form>
     </div>

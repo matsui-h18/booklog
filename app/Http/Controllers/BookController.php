@@ -78,8 +78,10 @@ class BookController extends Controller
     public function bookDetail($id)
     {
         $book = \App\Models\Book::findOrFail($id);
-        $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
+        $comments = $book->comments()->orderBy('create_at', 'desc')->paginate(10);
         return view('bookDetail', compact('book', 'comments'));
     }
+
+    
 }
 

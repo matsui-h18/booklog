@@ -18,12 +18,12 @@
             @method('PUT')
         @endif
 
-        <div>
+        <div id="stage">
             <label for="title">書籍タイトル:</label><br>
             <input type="text" name="title" id="title" value="{{ old('title', $book->title ?? '') }}" required>
         </div>
         <br>
-        <div>
+        <div id="stage">
             <label for="author">著者:</label><br>
             <input type="text" name="author" id="author" value="{{ old('author', $book->author ?? '') }}" required>
         </div>

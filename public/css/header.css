@@ -1,0 +1,22 @@
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #63A4CC; /* Bootstrap's default light gray */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 1rem;
+    }
+    .form-control {
+        position: relative;
+        box-sizing: border-box;
+        height: auto;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 0.5rem;
+    }
+    .form-control:focus {
+        z-index: 2;
+        outline: none;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }

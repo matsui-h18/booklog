@@ -14,7 +14,7 @@ Route::get('/home', [AuthController::class, 'home']);
 Route::get('/logout', [AuthController::class, 'logout']);
 
 
-Route::post('/post',[CommentController::class,'post']);
+// Route::get('/post',[CommentController::class,'post']);
 Route::post('/postcheck',[CommentController::class,'postcheck']);
 
 Route::get('/bookIndex',[BookController::class,'index']);
@@ -24,3 +24,7 @@ Route::get('/bookCheck',[BookController::class,'bookCheck'])->name('bookCheck');
 
 Route::get('/books', [BookController::class, 'bookShow']);
 Route::get('/books/{id}', [BookController::class, 'bookDetail']);
+
+Route::get('/post', function () {
+    return view('post');
+});

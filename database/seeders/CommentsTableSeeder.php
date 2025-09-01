@@ -14,27 +14,30 @@ class CommentsTableSeeder extends Seeder
     {
         \DB::table('comments')->insert([
             'id' => 1,
-            'user_id' => 1,
-            'content' => 'とても参考になりました！',
+            'employee_id' => 1,
+            'book_id' => 1,
+            'comment_text' => 'とても参考になりました！',
             'rating' => 5,
             'created_at' => now(),
-            'updated_at' => now(),
+            'updated_at' => now()
         ]);
         \DB::table('comments')->insert([
             'id' => 2,
-            'user_id' => 2,
-            'content' => '面白い記事ですね。',
+            'employee_id' => 2,
+            'book_id' => 1,
+            'comment_text' => '面白い記事ですね。',
             'rating' => 2,
             'created_at' => now(),
-            'updated_at' => now(),
+            'updated_at' => now()
         ]);
         \DB::table('comments')->insert([
             'id' => 3,
-            'user_id' => 1,
-            'content' => 'また読みたいです。',
+            'employee_id' => 1,
+            'book_id' => 2,
+            'comment_text' => 'また読みたいです。',
             'rating' => 4,
             'created_at' => now(),
-            'updated_at' => now(),
+            'updated_at' => now()
         ]);
     }
 }

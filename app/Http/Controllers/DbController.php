@@ -36,18 +36,21 @@ class DbController extends Controller
         return view('db.store');
     }
 
-    public function bookshow()
+    public function bookShow()
 {
     $books = \App\Models\Book::all();
     return view('bookShow', compact('books'));
 }
 
-public function bookdetail($id)
+public function bookDetail($id)
 {
     $book = \App\Models\Book::findOrFail($id);
-    $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
+    $comments = $book->comments()->orderBy('create_at', 'desc')->paginate(10);
     return view('bookDetail', compact('book', 'comments'));
 }
+
+
+
 
 
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Book;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Log;
 
 class BookController extends Controller
@@ -14,12 +15,12 @@ class BookController extends Controller
         return view('bookIndex');
     }
     /**
-     * 登録処理！！！！
+     * 登録処理
      */
     public function save(Request $request)
     {
         // リクエストデータをバリデーション
-        $validatedData =$request->validate([
+        $validatedData = $request->validate([
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
             'publisher' => 'required|string|max:255',
@@ -35,7 +36,7 @@ class BookController extends Controller
     {
         $success = session('success');
         $book = session('book');
-        
+
         return view('bookCheck', compact('success', 'book'));
     }
 
@@ -68,20 +69,27 @@ class BookController extends Controller
         // 書籍登録完了ページへリダイレクト
         return redirect()->route('bookCheck', $book->id)->with('success', '書籍が正常に更新されました。');
     }
-    
+
+    /**
+     * 書籍一覧
+     */
     public function bookShow()
     {
-        $books = \App\Models\Book::all();
+        if (!Session::has('employee')) {
+            return redirect()->route('login');
+        }
+
+        $books = Book::all();
         return view('bookShow', compact('books'));
     }
-    
+
+    /**
+     * 書籍詳細
+     */
     public function bookDetail($id)
     {
-        $book = \App\Models\Book::findOrFail($id);
-        $comments = $book->comments()->orderBy('create_at', 'desc')->paginate(10);
+        $book = Book::findOrFail($id);
+        $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
         return view('bookDetail', compact('book', 'comments'));
     }
-
-    
 }
-

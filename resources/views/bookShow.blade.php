@@ -1,19 +1,20 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>書籍一覧</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
-    rel="stylesheet"
-    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" 
-    crossorigin="anonymous">
-    <style>
-        body { width: 600px; margin: 0 auto; }
-    </style>
-</head>
-<body>
-    <h1>書籍一覧</h1>
+@section('title', '書籍一覧')
+@section('page-title', '書籍一覧')
+<style>
+    .btn--orange,
+    a.btn--orange {
+        color: #fff;
+        background-color: #eb6100;
+    }
+    .btn--orange:hover,
+    a.btn--orange:hover {
+        color: #fff;
+        background: #f56500;
+    }
+</style>
+@section('content')
     <table class="table">
         <thead>
             <tr>
@@ -21,21 +22,21 @@
                 <th>書籍タイトル</th>
                 <th>著者</th>
                 <th>出版社</th>
-                <th>作成日・更新日</th>
+                <th>作成日</th>
+                <th>更新日</th>
+                <th>詳細</th>
             </tr>
         </thead>
         <tbody>
             @forelse($books as $book)
             <tr>
                 <td>{{ $book->id }}</td>
-                <td>
-                    <a href="{{ url('/books/' . $book->id) }}">
-                        {{ $book->title }}
-                    </a>
-                </td>
+                <td>{{ $book->title }}</td>
                 <td>{{ $book->author }}</td>
                 <td>{{ $book->publisher }}</td>
-
+                <td>{{ $book->created_at->format('Y/m/d H:i') }}</td>
+                <td>{{ $book->updated_at->format('Y/m/d H:i') }}</td>
+                <td><a class="btn btn--orange" href="{{ url('/books/' . $book->id) }}">詳細</a></td>
             </tr>
             @empty
             <tr>
@@ -44,11 +45,4 @@
             @endforelse
         </tbody>
     </table>
-
-    <a href="{{ url('/home') }}" class="btn btn-secondary">← Topに戻る</a>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" 
-    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" 
-    crossorigin="anonymous"></script>
-</body>
-</html>
+@endsection

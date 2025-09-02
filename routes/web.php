@@ -13,10 +13,13 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::get('/home', [AuthController::class, 'home']);
 Route::get('/logout', [AuthController::class, 'logout']);
 
-
+// コメント投稿画面
+Route::get('/post', function () {
+    return view('post');
+});
+Route::post('/post/{id}', [CommentController::class, 'post']);
+Route::post('/postcheck/{id}', [CommentController::class, 'postcheck']);
 Route::get('/myCommentList', [CommentController::class, 'myCommentList']);
-Route::post('/post', [CommentController::class, 'post']);
-Route::post('/postcheck', [CommentController::class, 'postcheck']);
 
 // 書籍登録
 Route::get('/bookIndex', [BookController::class, 'index']);
@@ -28,7 +31,3 @@ Route::get('/bookCheck', [BookController::class, 'bookCheck'])->name('bookCheck'
 Route::get('/books', [BookController::class, 'bookShow']);
 // 書籍詳細
 Route::get('/books/{id}', [BookController::class, 'bookDetail']);
-
-Route::get('/post', function () {
-    return view('post');
-});

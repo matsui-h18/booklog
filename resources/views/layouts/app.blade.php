@@ -15,12 +15,12 @@
     <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
 </head>
 
-<body class="bg-gray-100 font-sans">
+<body style="padding: 0;"class="bg-gray-100 font-sans">
     
-    <div class="flex min-h-screen w-full">
+    <div class="flex  w-full">
         @include('partials.sidebar')
         
-        <main class="main-content w-full p-6 min-h-screen">
+        <main class="main-content w-full ">
             @yield('content')
         </main>
     </div>

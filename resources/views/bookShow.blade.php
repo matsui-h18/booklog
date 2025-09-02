@@ -15,7 +15,10 @@
     }
 </style>
 @section('content')
-    <table class="table">
+
+<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-full mx-auto zoom-animation">
+    <p class="table-title">書籍一覧</p> 
+    <table class="table" >
         <thead>
             <tr>
                 <th>書籍ID(PK)</th>
@@ -45,4 +48,5 @@
             @endforelse
         </tbody>
     </table>
+</div>
 @endsection

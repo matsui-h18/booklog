@@ -4,8 +4,9 @@
 @section('page-title', $book->title . ' - 書籍詳細')
 
 @section('content')
-    <h2>書籍情報</h2>
-    <table class="table table-bordered">
+    <div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-full mx-auto zoom-animation">
+        <p class="table-title">書籍情報</p>
+    <table class="table table-bordered ">
         <tr>
             <th>書籍ID(PK)</th>
             <td>{{ $book->id }}</td>
@@ -47,7 +48,9 @@
     @endif
 
     <br>
+    <div class="button-container">
     <a href="{{ url('/post/' . $book->id) }}" class="btn btn-primary">コメントを書く</a>
-    <hr>
     <a href="{{ url('/books') }}" class="btn btn-secondary">書籍一覧に戻る</a>
+    </div>
+</div>
 @endsection

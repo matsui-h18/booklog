@@ -17,6 +17,6 @@
         </ul>
     </div>
     <form method="GET" action="/logout">
-        <button type="submit" class="logout-btn w-full">ログアウト</button>
+        <button type="submit" class="action-btn w-full">ログアウト</button>
     </form>
 </div>

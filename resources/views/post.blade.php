@@ -4,21 +4,22 @@
 @section('page-title', 'コメント投稿')
 
 @section('content')
-    <h1>コメント投稿</h1>
+<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
+    <p class="table-title">コメント投稿</p>
     <form method="POST" action="/postcheck">
         @csrf
         <input type="hidden" name="book_id" value="{{ $id }}">
         <div>
             <label for="content">コメント内容：</label><br>
-            <input 
+            <div class="textarea-container">
+            <textarea 
                 type="text" 
                 name="content" 
                 id="content" 
                 maxlength="1000" 
                 style="width:350px;" 
                 required
-                value="{{ old('content', $comment->comment_text ?? '') }}"
-            >
+                value="{{ old('content', $comment->comment_text ?? '') }}"></textarea>
         </div>
         <div style="margin-top:10px;">
             <label>おすすめ度：</label>
@@ -55,9 +56,12 @@
                 @endfor
             </div>
         </div>
+        <div class="button-container">
         <div style="margin-top:10px;">
             <button type="submit">投稿する</button>
         </div>
     </form>
     <a href="{{ url('/books/' . $id) }}" class="btn btn-secondary">書籍詳細に戻る</a>
+            </div>  
+            </div>
 @endsection

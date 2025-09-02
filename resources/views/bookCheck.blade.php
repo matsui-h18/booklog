@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>書籍登録確認</title>
-    <link href="{{ asset('css/common.css') }}" rel="stylesheet">
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', '書籍登録確認')
+@section('page-title', '書籍登録確認')
+@section('content')
     <form action="{{ route('bookCheck') }}" method="POST">
     @csrf
     <body>
@@ -28,5 +24,4 @@
     <a href="/home">Topページに戻る</a>
 </div>
 </form>
-</body>
-</html>
+@endsection

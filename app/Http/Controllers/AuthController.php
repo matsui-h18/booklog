@@ -26,7 +26,7 @@ class AuthController extends Controller
             ->where('password', $request->input('password'))
             ->first();
 
-            Log::debug('エラーが発生しました', ['employee' => $employee]);
+        Log::debug('エラーが発生しました', ['employee' => $employee]);
 
         if ($employee) {
             Session::put('employee', $employee);
@@ -59,4 +59,3 @@ class AuthController extends Controller
         return redirect()->route('login');
     }
 }
-

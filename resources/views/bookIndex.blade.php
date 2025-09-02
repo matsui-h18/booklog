@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>書籍登録</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" 
-    rel="stylesheet" 
-    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" 
-    crossorigin="anonymous">
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', '書籍登録')
+@section('page-title', '書籍登録')
+@section('content')
     <h1>{{ isset($book) ? '書籍編集' : '書籍新規登録' }}</h1>
 
     <form action="{{ isset($book) ? route('bookUpdate', $book->id) : route('bookSave') }}" method="POST">
@@ -35,5 +29,4 @@
         <br>
         <button type="submit">{{ isset($book) ? '更新' : '登録' }}</button>
     </form>
-</body>
-</html>
+@endsection

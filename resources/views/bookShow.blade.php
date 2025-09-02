@@ -39,7 +39,12 @@
                 <td>{{ $book->publisher }}</td>
                 <td>{{ $book->created_at->format('Y/m/d H:i') }}</td>
                 <td>{{ $book->updated_at->format('Y/m/d H:i') }}</td>
-                <td><a class="btn btn--orange" href="{{ url('/books/' . $book->id) }}">詳細</a></td>
+                <td>
+                    <a class="btn btn--orange" href="{{ url('/books/' . $book->id) }}">詳細</a>
+                    @if(Session::has('employee') && Session::get('employee')->role === 'accounting')
+                    <button class="btn btn--orange delete-book-btn" data-id="{{ $book->id }}">削除</button>
+                    @endif
+                </td>
             </tr>
             @empty
             <tr>
@@ -49,4 +54,30 @@
         </tbody>
     </table>
 </div>
+@endsection
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteButtons = document.querySelectorAll('.delete-book-btn');
+
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const bookId = this.getAttribute('data-id');
+
+                if (!confirm('この書籍を削除しますか？')) return;
+
+                axios.delete(`/books/${bookId}`)
+                    .then(response => {
+                        alert('削除しました');
+                        location.reload(); // または DOM から該当行を削除
+                    })
+                    .catch(error => {
+                        alert('削除に失敗しました');
+                        console.error(error);
+                    });
+            });
+        });
+    });
+</script>
 @endsection

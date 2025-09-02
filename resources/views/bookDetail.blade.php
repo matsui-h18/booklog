@@ -49,7 +49,7 @@
 
     <br>
     <div class="button-container">
-    <a href="{{ url('/post/' . $book->id) }}" class="btn btn-primary">コメントを書く</a>
+    <a href="{{ url('/post/' . $book->id . '?from=bookDetail') }}" class="btn btn-primary">コメントを書く</a>
     <a href="{{ url('/books') }}" class="btn btn-secondary">書籍一覧に戻る</a>
     </div>
 </div>

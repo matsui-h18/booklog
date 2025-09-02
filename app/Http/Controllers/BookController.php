@@ -92,4 +92,18 @@ class BookController extends Controller
         $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
         return view('bookDetail', compact('book', 'comments'));
     }
+
+    public function destroy($id)
+    {
+        $employee = Session::get('employee');
+
+        if (!$employee || $employee->role !== 'accounting') {
+            return response()->json(['error' => '権限がありません'], 403);
+        }
+
+        $book = Book::findOrFail($id);
+        $book->delete();
+
+        return response()->json(['message' => '削除しました']);
+    }
 }

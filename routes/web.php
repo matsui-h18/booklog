@@ -17,14 +17,17 @@ Route::get('/logout', [AuthController::class, 'logout']);
 Route::get('/post/{id}', [CommentController::class, 'post']);
 Route::post('/postcheck/{id}', [CommentController::class, 'postcheck']);
 Route::get('/myCommentList', [CommentController::class, 'myCommentList']);
+Route::delete('/comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
 
-// 書籍登録
+// 書籍登録-フォーム
 Route::get('/bookIndex', [BookController::class, 'index']);
-// 書籍新規登録
+// 書籍登録-
 Route::post('/bookSave', [BookController::class, 'save'])->name('bookSave');
 Route::put('/books/{id}', [BookController::class, 'update'])->name('bookUpdate');
 Route::get('/bookCheck', [BookController::class, 'bookCheck'])->name('bookCheck');
 // 書籍一覧
 Route::get('/books', [BookController::class, 'bookShow']);
+Route::delete('/books/{id}', [BookController::class, 'destroy'])->name('books.destroy');
+
 // 書籍詳細
 Route::get('/books/{id}', [BookController::class, 'bookDetail']);

@@ -4,6 +4,17 @@
 @section('page-title', 'コメント投稿')
 
 @section('content')
+@php 
+    $back_btn = '';
+    $back_a = '';
+    if($from == 'myCommentList'){
+        $back_btn = 'マイコメントに戻る';
+        $back_a = url('/myCommentList/');
+    }else{
+        $back_btn = '書籍詳細に戻る';
+        $back_a = url('/books/' . $id);
+        }
+@endphp
 <div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
     <p class="table-title">コメント投稿</p>
     <form method="POST" action="/postcheck">
@@ -57,11 +68,20 @@
             </div>
         </div>
         <div class="button-container">
-        <div style="margin-top:10px;">
-            <button type="submit">投稿する</button>
-        </div>
-    </form>
-    <a href="{{ url('/books/' . $id) }}" class="btn btn-secondary">書籍詳細に戻る</a>
-            </div>  
+            <div style="margin-top:10px;">
+                <a href="#" class="btn btn--orange" onclick="submitForm(event)">投稿する</a>
             </div>
+            <a href="{{ $back_a }}" class="btn btn-secondary">{{ $back_btn }}</a>
+        </div>  
+    </form>
+</div>
+@endsection
+
+@section('scripts')
+<script>
+    function submitForm(event) {
+        event.preventDefault(); // デフォルトのリンク動作を防ぐ
+        document.getElementById('postForm').submit(); // フォーム送信
+    }
+</script>
 @endsection

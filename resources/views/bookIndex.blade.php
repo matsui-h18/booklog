@@ -6,7 +6,7 @@
     
 <div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
     <p class="HOME">{{ isset($book) ? '書籍編集' : '書籍新規登録' }}</p>
-    <form action="{{ isset($book) ? route('bookUpdate', $book->id) : route('bookSave') }}" method="POST">
+    <form id="postForm" action="{{ isset($book) ? route('bookUpdate', $book->id) : route('bookSave') }}" method="POST">
         @csrf
 
         @if(isset($book))
@@ -29,8 +29,16 @@
         </div>
         <br>
         <div class="button-container">
-        <button type="submit">{{ isset($book) ? '更新' : '登録' }}</button>
+        <a href="#" onclick="submitForm(event)">{{ isset($book) ? '更新' : '登録' }}</a>
         </div>
     </form>
 </div>
+@endsection
+@section('scripts')
+<script>
+    function submitForm(event) {
+        event.preventDefault(); // デフォルトのリンク動作を防ぐ
+        document.getElementById('postForm').submit(); // フォーム送信
+    }
+</script>
 @endsection

@@ -38,7 +38,9 @@
                 <li class="list-group-item">
                     <strong>評価: {{ $comment->rating }} / 5</strong><br>
                     {{ $comment->comment_text }}<br>
-                    <small class="text-muted">投稿日: {{ $comment->create_at }}</small>
+                    <small class="text-muted">
+                        投稿日: {{ $comment->created_at ? \Carbon\Carbon::parse($comment->created_at)->format('Y/m/d H:i') : '' }}
+                    </small>
                 </li>
             @endforeach
         </ul>
@@ -47,5 +49,5 @@
     <br>
     <a href="{{ url('/post/' . $book->id) }}" class="btn btn-primary">コメントを書く</a>
     <hr>
-    <a href="{{ url('/books') }}" class="btn btn-secondary">← 書籍一覧に戻る</a>
+    <a href="{{ url('/books') }}" class="btn btn-secondary">書籍一覧に戻る</a>
 @endsection

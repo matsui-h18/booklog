@@ -1,17 +1,24 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>コメント投稿</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'コメント投稿')
+@section('page-title', 'コメント投稿')
+
+@section('content')
     <h1>コメント投稿</h1>
     <form method="POST" action="/postcheck">
         @csrf
+        <input type="hidden" name="book_id" value="{{ $id }}">
         <div>
             <label for="content">コメント内容：</label><br>
-            <input type="text" name="content" id="content" maxlength="1000" style="width:350px;" required>
+            <input 
+                type="text" 
+                name="content" 
+                id="content" 
+                maxlength="1000" 
+                style="width:350px;" 
+                required
+                value="{{ old('content', $comment->comment_text ?? '') }}"
+            >
         </div>
         <div style="margin-top:10px;">
             <label>おすすめ度：</label>
@@ -37,7 +44,13 @@
             </style>
             <div class="star-rating">
                 @for ($i = 5; $i >= 1; $i--)
-                    <input type="radio" id="star{{ $i }}" name="rating" value="{{ $i }}" required>
+                    <input 
+                        type="radio"
+                        id="star{{ $i }}"
+                        name="rating" 
+                        value="{{ $i }}" 
+                        {{ (old('rating', $comment->rating ?? '') == $i) ? 'checked' : '' }} required
+                    >
                     <label for="star{{ $i }}">&#9733;</label>
                 @endfor
             </div>
@@ -46,5 +59,5 @@
             <button type="submit">投稿する</button>
         </div>
     </form>
-</body>
-</html>
+    <a href="{{ url('/books/' . $id) }}" class="btn btn-secondary">書籍詳細に戻る</a>
+@endsection

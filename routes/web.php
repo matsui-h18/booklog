@@ -14,10 +14,7 @@ Route::get('/home', [AuthController::class, 'home']);
 Route::get('/logout', [AuthController::class, 'logout']);
 
 // コメント投稿画面
-Route::get('/post', function () {
-    return view('post');
-});
-Route::post('/post/{id}', [CommentController::class, 'post']);
+Route::get('/post/{id}', [CommentController::class, 'post']);
 Route::post('/postcheck/{id}', [CommentController::class, 'postcheck']);
 Route::get('/myCommentList', [CommentController::class, 'myCommentList']);
 

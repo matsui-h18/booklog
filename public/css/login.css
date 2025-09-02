@@ -1,6 +1,6 @@
     body {
         font-family: 'Inter', sans-serif;
-        background-color: #63A4CC; /* Bootstrap's default light gray */
+        background-color: rgba(52, 58, 64, 0.9); /* Bootstrap's default light gray */
         display: flex;
         align-items: center;
         justify-content: center;
@@ -20,3 +20,17 @@
         outline: none;
         box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
     }
+    .action-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 0.8rem 4rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    margin-top: auto;
+}
+
+    .action-btn:hover {
+    background-color: #c82333;
+}
+

@@ -27,7 +27,7 @@
         <label class="sr-only">パスワード</label>
         <input type="password" name="password" class="form-control w-full py-2 px-3 border border-gray-300 rounded-md focus:ring focus:ring-blue-500 focus:border-blue-500" placeholder="パスワード" required>
         </div>
-        <button class="w-full py-2 px-4 bg-blue-600 text-white rounded-md font-medium text-lg hover:bg-blue-700 transition-colors duration-200" type="submit">login</button>
+        <button class="action-btn" type="submit">login</button>
     </form>
     @if($errors->any())
         <p style="color:red;">{{ $errors->first() }}</p>

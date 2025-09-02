@@ -3,10 +3,10 @@
     width: 280px;
     background-color: #343a40;
     color: rgba(255, 255, 255, 0.65);
-    padding: 2rem 1.5rem;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    padding: 2rem 1.5rem;
 }
 
 .sidebar-brand {
@@ -30,7 +30,7 @@
 
 .sidebar-nav a:hover,
 .sidebar-nav a.active {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: #dc143c;
     color: white;
 }
 
@@ -47,7 +47,7 @@
 }
 
 /* ログアウトボタンのスタイル */
-.logout-btn {
+    .action-btn {
     background-color: #dc3545;
     color: white;
     padding: 0.75rem 1.5rem;
@@ -57,6 +57,10 @@
     margin-top: auto;
 }
 
-.logout-btn:hover {
+    .action-btn:hover {
     background-color: #c82333;
+    border-bottom: none;
+    transform: translateY(5px);
+    border: #000000 solid 2px;
+    cursor: pointer;
 }

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class CommentsTableSeeder extends Seeder
 {
@@ -12,7 +13,7 @@ class CommentsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \DB::table('comments')->insert([
+        DB::table('comments')->insert([
             'id' => 1,
             'employee_id' => 1,
             'book_id' => 1,
@@ -21,7 +22,7 @@ class CommentsTableSeeder extends Seeder
             'created_at' => now(),
             'updated_at' => now()
         ]);
-        \DB::table('comments')->insert([
+        DB::table('comments')->insert([
             'id' => 2,
             'employee_id' => 2,
             'book_id' => 1,
@@ -30,7 +31,7 @@ class CommentsTableSeeder extends Seeder
             'created_at' => now(),
             'updated_at' => now()
         ]);
-        \DB::table('comments')->insert([
+        DB::table('comments')->insert([
             'id' => 3,
             'employee_id' => 1,
             'book_id' => 2,

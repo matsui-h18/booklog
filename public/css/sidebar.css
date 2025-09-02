@@ -1,14 +1,26 @@
 .sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;    
     flex-shrink: 0;
     width: 280px;
+    height: 100vh;
     background-color: #343a40;
     color: rgba(255, 255, 255, 0.65);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     padding: 2rem 1.5rem;
+    z-index: 1000;
 }
-
+.fixed-logout {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 200px;
+}
 .sidebar-brand {
     font-size: 1.5rem;
     font-weight: 600;
@@ -18,6 +30,14 @@
 
 .sidebar-nav {
     flex-grow: 1;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 280px; /* 横幅はお好みで調整 */
+    height: 100vh; /* 画面の高さいっぱい */
+    padding: 16px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1); /* ちょっとした影で立体感 */
+    z-index: 1000; /* 他の要素より前に表示 */
 }
 
 .sidebar-nav a {

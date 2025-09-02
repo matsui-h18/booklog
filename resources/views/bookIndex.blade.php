@@ -3,8 +3,9 @@
 @section('title', '書籍登録')
 @section('page-title', '書籍登録')
 @section('content')
-    <h1>{{ isset($book) ? '書籍編集' : '書籍新規登録' }}</h1>
-
+    
+<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
+    <p class="HOME">{{ isset($book) ? '書籍編集' : '書籍新規登録' }}</p>
     <form action="{{ isset($book) ? route('bookUpdate', $book->id) : route('bookSave') }}" method="POST">
         @csrf
 
@@ -27,6 +28,9 @@
             <input type="text" name="publisher" id="publisher" value="{{ old('publisher', $book->publisher ?? '') }}" required>
         </div>
         <br>
+        <div class="button-container">
         <button type="submit">{{ isset($book) ? '更新' : '登録' }}</button>
+        </div>
     </form>
+</div>
 @endsection

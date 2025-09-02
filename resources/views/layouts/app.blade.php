@@ -19,7 +19,7 @@
     
     <div class="flex  w-full">
         @include('partials.sidebar')
-        
+        <div style="width: 350px;" class="bg_sidebar"></div>
         <main class="main-content w-full ">
             @yield('content')
         </main>

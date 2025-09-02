@@ -25,8 +25,8 @@
     }
 </style>
 @section('content')
-
-    <h2>{{ $employee->name }} さんのコメント一覧</h2>
+<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-full mx-auto zoom-animation">
+    <p class="HOME">{{ $employee->name }} さんのコメント一覧</p>
 
     <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
         <thead style="background-color: #f2f2f2;">

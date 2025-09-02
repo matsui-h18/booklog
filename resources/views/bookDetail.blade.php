@@ -37,10 +37,10 @@
         <ul class="list-group">
             @foreach ($comments as $comment)
                 <li class="list-group-item">
-                    <strong>評価: {{ $comment->rating }} / 5</strong><br>
+                    <strong>おすすめ度 : {{ $comment->rating }} / 5</strong><br>
                     {{ $comment->comment_text }}<br>
                     <small class="text-muted">
-                        投稿日: {{ $comment->created_at ? \Carbon\Carbon::parse($comment->created_at)->format('Y/m/d H:i') : '' }}
+                        投稿日 : {{ $comment->created_at ? \Carbon\Carbon::parse($comment->created_at)->format('Y/m/d H:i') : '' }}
                     </small>
                 </li>
             @endforeach

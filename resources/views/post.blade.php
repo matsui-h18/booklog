@@ -17,7 +17,7 @@
 @endphp
 <div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
     <p class="table-title">コメント投稿</p>
-    <form method="POST" action="/postcheck">
+    <form id="postForm" method="POST" action="/postCheck">
         @csrf
         <input type="hidden" name="book_id" value="{{ $id }}">
         <div>

@@ -1,11 +1,10 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>コメント確認</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'コメント確認')
+@section('page-title', 'コメント確認')
+
+@section('content')
+
     <h1>コメント確認</h1>
     <p>以下の内容でコメントを投稿しました。</p>
     <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
@@ -29,5 +28,4 @@
             <button type="submit">Topに戻る</button>
         </form>
     </div>
-</body>
-</html>
+@endsection

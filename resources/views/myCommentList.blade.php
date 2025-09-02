@@ -44,7 +44,7 @@
                 <tr>
                     <td>{{ $comment->book_id }}</td>
                     <td>{{ $comment->book->title }}</td>
-                    <td>{{ $comment->rating }}</td>
+                    <td>{{ $comment->rating }} / 5</td>
                     <td>{{ $comment->comment_text }}</td>
                     <td>
                         {{ $comment->created_at ? \Carbon\Carbon::parse($comment->created_at)->format('Y/m/d H:i') : '' }}

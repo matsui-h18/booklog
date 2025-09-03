@@ -28,26 +28,6 @@
         </div>
         <div style="margin-top:10px;">
             <label>おすすめ度：</label>
-            <style>
-                .star-rating {
-                    direction: rtl;
-                    display: inline-flex;
-                }
-                .star-rating input[type="radio"] {
-                    display: none;
-                }
-                .star-rating label {
-                    font-size: 2em;
-                    color: #ccc;
-                    cursor: pointer;
-                    transition: color 0.2s;
-                }
-                .star-rating input[type="radio"]:checked ~ label,
-                .star-rating label:hover,
-                .star-rating label:hover ~ label {
-                    color: #FFD700;
-                }
-            </style>
             <div class="star-rating">
                 @for ($i = 5; $i >= 1; $i--)
                     <input 
@@ -63,9 +43,8 @@
         </div>
         <div class="button-container">
             <div style="margin-top:10px;">
-                <a href="#" class="btn btn--orange" onclick="submitForm(event)">投稿する</a>
-            </div>
-            <a href="{{ $back_a }}" class="btn btn-secondary">{{ $back_btn }}</a>
+                <a href="#" class="btn btn--gray" onclick="submitForm(event)">投稿する</a>
+                <a href="{{ $back_a }}" class="btn btn--orange">{{ $back_btn }}</a>
         </div>  
     </form>
 </div>

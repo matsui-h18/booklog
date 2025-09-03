@@ -2,38 +2,16 @@
 
 @section('title', 'マイコメント')
 @section('page-title', 'マイコメント')
-<style>
-    .btn--edit,
-    a.btn--edit {
-        color: #fff;
-        background-color: #858585;
-    }
-    .btn--edit:hover,
-    a.btn--edit:hover {
-        color: #fff;
-        background: #858585;
-    }
-    .btn--delete,
-    a.btn--delete {
-        color: #fff;
-        background-color: #ff4c4c;
-    }
-    .btn--delete:hover,
-    a.btn--delete:hover {
-        color: #fff;
-        background: #ff4c4c;
-    }
-</style>
 @section('content')
-<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-full mx-auto zoom-animation">
-    <p class="HOME">{{ $employee->name }} さんのコメント一覧</p>
 
+<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-full mx-auto zoom-animation">
+    <p class="table-title">{{ $employee->name }} さんのコメント一覧</p>
     <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
         <thead style="background-color: #f2f2f2;">
             <tr>
-                <th>書籍ID</th>
-                <th>書籍タイトル</th>
-                <th>おすすめ度</th>
+                <th style="width: 90px;">書籍ID</th>
+                <th style="width: 490px;">書籍タイトル</th>
+                <th style="width: 100px;">おすすめ度</th>
                 <th>コメント</th>
                 <th>投稿日</th>
                 <th>編集</th>
@@ -49,7 +27,7 @@
                     <td>
                         {{ $comment->created_at ? \Carbon\Carbon::parse($comment->created_at)->format('Y/m/d H:i') : '' }}
                     </td>
-                    <td>
+                    <td style="display: flex; gap: 10px; align-items: center;">
                         <a class="btn btn--edit" href="{{ url('/post/' . $comment->book_id . '?from=myCommentList') }}">編集</a>
                         <a class="btn btn--delete delete-btn" data-id="{{ $comment->id }}">削除</a>
                     </td>

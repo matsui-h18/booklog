@@ -15,7 +15,8 @@
         $back_a = url('/books/' . $book_id);
         }
 @endphp
-    <h1>コメント確認</h1>
+<div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-full mx-auto zoom-animation">
+    <p class="table-title">コメント確認</h1>
     <p>以下の内容でコメントを投稿しました。</p>
     <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
         <strong>コメント内容：</strong><br>
@@ -33,7 +34,8 @@
             <span style="font-size:0.9em; color:#333;">({{ $rating }})</span>
         </span>
     </div>
-    <div style="margin-top:20px;">
+    <div class="button-container" style="margin-top:20px">
         <a href="{{ $back_a }}" class="btn btn-secondary">{{ $back_btn }}</a>
+    </div>
     </div>
 @endsection

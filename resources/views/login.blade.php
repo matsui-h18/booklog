@@ -15,7 +15,7 @@
 </head>
 <body class="text-center flex justify-center items-center min-h-screen">
     <main class="form-signin bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-sm mx-auto">
-    <img class="mx-auto block mb-4" src="img/Gemini_Generated_Image_ycv43jycv43jycv4.png" alt="Bootstrap Logo" width="72" height="57">
+    <img class="mx-auto block mb-4" src="{{ asset('img/Gemini_Generated_Image_hev66fhev66fhev6.png') }}" alt="Bootstrap Logo" width="72" height="57">
     <h1 class="text-3xl font-normal mb-6">書籍管理システム</h1>
     <form method="POST" action="/login">
         @csrf

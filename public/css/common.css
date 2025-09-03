@@ -55,7 +55,7 @@ textarea{
     width: 600px;
     height: 200px;
     border: 1px solid #ccc; /* 既存のボーダーがある場合はそのまま */
-    outline: 2px solid #007bff; /* この行を追加 */
+    outline: 2px solid #3f3e3e; /* この行を追加 */
 }
 input[type="text"] {
     border: 2px solid #ccc;     /* 枠線の太さと色 */
@@ -63,4 +63,103 @@ input[type="text"] {
     border-radius: 4px;         /* 角を少し丸く */
     width: 100%;                /* 横幅いっぱいに広げる（任意） */
     box-sizing: border-box;     /* padding込みで幅を調整 */
+}
+.btn--gray,
+a.btn--gray{
+    color: #fff;
+    background-color: #dc3545;
+    transition: all 0.2s ease-in-out;
+}
+.btn--gray:hover,
+a.btn--gray:hover {
+    color: #fff;
+    transform: translateY(5px);
+    background: #c82333;;
+    border: #000000 solid 1px;
+    }
+.btn--orange,
+a.btn--orange {
+        color: #fff;
+        background-color: #858585;
+        transition: all 0.2s ease-in-out;
+}
+.btn--orange:hover,
+a.btn--orange:hover {
+        color: #fff;
+        transform: translateY(5px);
+        background: #5c5c5c;
+        border: #000000 solid 1px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px; /* セル内の余白 */
+}
+.star-rating {
+    direction: rtl;
+    display: inline-flex;
+}
+.star-rating input[type="radio"] {
+    display: none;
+}
+.star-rating label {
+    font-size: 2em;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.star-rating input[type="radio"]:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #FFD700;
+}
+.btn--delete,
+a.btn--delete{
+    color: #fff;
+    background-color: #dc3545;
+    transition: all 0.2s ease-in-out;
+}
+.btn--delete:hover,
+a.btn--delete:hover {
+    color: #fff;
+    transform: translateY(5px);
+    background: #c82333;;
+    border: #000000 solid 1px;
+    }
+.btn--edit,
+a.btn--edit {
+        color: #fff;
+        background-color: #858585;
+        transition: all 0.2s ease-in-out;
+}
+.btn--edit:hover,
+a.btn--edit:hover {
+        color: #fff;
+        transform: translateY(5px);
+        background: #5c5c5c;
+        border: #000000 solid 1px;
+}
+.btn-primary{
+    color: #fff;
+    background-color: #dc3545;
+    transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover{ 
+        color: #fff;
+    transform: translateY(5px);
+    background: #c82333;;
+    border: #000000 solid 1px;
+}
+.btn-secondary{
+        color: #fff;
+        background-color: #858585;
+        transition: all 0.2s ease-in-out;
+}
+.btn-secondary:hover{
+        color: #fff;
+        transform: translateY(5px);
+        background: #5c5c5c;
+        border: #000000 solid 1px;
+}
+.table-header{
+    background-color: #acaaaa !important;
 }

@@ -1,10 +1,29 @@
     @extends('layouts.app')
 
     @section('title', 'HOME')
+
+    @section('stylesheets')
+        <link rel="stylesheet" href="{{ asset('css/.css') }}">
+    @endsection
     @section('page-title', 'HOME')
 
     @section('content')
-    <div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
+    <!-- 本 -->
+    <div id="preloader">
+        <div class="book-loader">
+            <div class="book">
+                <div class="cover"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+            </div>
+        </div>
+        <span id="progress-text">NOW LOADING... 0%</span>
+    </div>
+
+    <div id="page-content" class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
         <p class="HOME">HOME</p>
         <h2 class="text-xl font-semibold mb-4 text-center">ようこそ、{{ $employee->name }}さん</h2>
 
@@ -30,3 +49,36 @@
         </form>
     </div>
     @endsection
+
+@section('scripts')
+        <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        $(window).on('load', function() {
+            // プレローダーのパーセンテージ表示
+            let progress = 0;
+            const interval = setInterval(function() {
+                progress += 5;
+                if (progress > 100) progress = 100;
+                
+                $('#progress-text').text("NOW LOADING... " + progress + '%');
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    $('.book-loader').addClass('loading-completed');
+                    
+                    setTimeout(function() {
+                        $('#preloader').css('opacity', 0);
+                        $('#page-content').css('opacity', 1);
+                        
+                        setTimeout(function() {
+                            $('#preloader').css('display', 'none');
+                        }, 500); // プレローダーが完全に消えるまで待つ
+                    }, 1000); // 本が閉じるアニメーションが終わるまで待つ
+                }
+            }, 100);
+        });
+    </script>
+@endsection

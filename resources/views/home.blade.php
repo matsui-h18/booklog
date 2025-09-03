@@ -3,7 +3,7 @@
     @section('title', 'HOME')
 
     @section('stylesheets')
-        <link rel="stylesheet" href="{{ asset('css/.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     @endsection
     @section('page-title', 'HOME')
 
@@ -22,8 +22,8 @@
         </div>
         <span id="progress-text">NOW LOADING... 0%</span>
     </div>
-
-    <div id="page-content" class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
+    <div id="page-content" class="flex justify-center items-center min-h-screen">
+        <div class="bg-white sm:p-8 rounded-xl shadow-lg w-full max-w-md mx-auto zoom-animation">
         <p class="HOME">HOME</p>
         <h2 class="text-xl font-semibold mb-4 text-center">ようこそ、{{ $employee->name }}さん</h2>
 
@@ -47,6 +47,7 @@
         <form method="GET" action="/logout" class="mt-6"style="display: flex; justify-content: flex-end;">
             <button class="action-btn" style="text-align: center; margin: 0 auto;">logout</button>
         </form>
+        </div>
     </div>
     @endsection
 
@@ -72,7 +73,7 @@
                     setTimeout(function() {
                         $('#preloader').css('opacity', 0);
                         $('#page-content').css('opacity', 1);
-                        
+                        $('.anim-box.zoomin').addClass('is-animated');
                         setTimeout(function() {
                             $('#preloader').css('display', 'none');
                         }, 500); // プレローダーが完全に消えるまで待つ

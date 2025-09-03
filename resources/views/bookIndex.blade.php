@@ -13,9 +13,10 @@
         @if(isset($book))
         @method('PUT')
         @endif
-        
-        <input type="text" name="isbn" id="isbn" placeholder="ISBNを入力">
-        <a onclick="searchBook()">検索</a>
+        <div class="button-container">
+            <input type="text" name="isbn" id="isbn" placeholder="ISBNを入力">
+            <a class="btn btn--edit"onclick="searchBook()">検索</a>
+        </div>
         <div id="stage">
             <label for="title">書籍タイトル:</label><br>
             <input type="text" name="title" id="title" value="" required readonly>
@@ -32,7 +33,7 @@
         </div>
         <br>
         <div class="button-container">
-        <a href="#" onclick="submitForm(event)">{{ isset($book) ? '更新' : '登録' }}</a>
+        <a style="padding:10px; width:150px;" class="btn btn--gray" href="#" onclick="submitForm(event)">{{ isset($book) ? '更新' : '登録' }}</a>
         </div>
     </form>
 </div>

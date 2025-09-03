@@ -16,18 +16,19 @@ class Comment extends Model
         'employee_id',
         'comment_text',
         'rating',
-        'create_at',
-        'update_at',
-        'deleate_at',
+        'created_at',
+        'updated_at',
+        'deleted_at',
     ];
 
     protected $dates = [
-        'create_at',
-        'update_at',
-        'deleate_at',
+        'created_at',
+        'updated_at',
+        'deleted_at',
     ];
 
-    public $timestamps = false; // create_at, update_at を使っているので自動管理は無効
+    // Laravelのタイムスタンプ管理を有効にする（created_at, updated_at）
+    public $timestamps = true;
 
     /**
      * 書籍とのリレーション

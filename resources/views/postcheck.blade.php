@@ -4,7 +4,17 @@
 @section('page-title', 'コメント確認')
 
 @section('content')
-
+@php 
+    $back_btn = '';
+    $back_a = '';
+    if($from == 'myCommentList'){
+        $back_btn = 'マイコメントに戻る';
+        $back_a = url('/myCommentList/');
+    }else{
+        $back_btn = '書籍詳細に戻る';
+        $back_a = url('/books/' . $book_id);
+        }
+@endphp
     <h1>コメント確認</h1>
     <p>以下の内容でコメントを投稿しました。</p>
     <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
@@ -24,8 +34,6 @@
         </span>
     </div>
     <div style="margin-top:20px;">
-        <form action="{{ url('/home') }}" method="get">
-            <button type="submit">Topに戻る</button>
-        </form>
+        <a href="{{ $back_a }}" class="btn btn-secondary">{{ $back_btn }}</a>
     </div>
 @endsection

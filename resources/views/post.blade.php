@@ -20,17 +20,11 @@
     <form id="postForm" method="POST" action="/postCheck">
         @csrf
         <input type="hidden" name="book_id" value="{{ $id }}">
+        <input type="hidden" name="from" value="{{ $from }}">
         <div>
             <label for="content">コメント内容：</label><br>
             <div class="textarea-container">
-            <textarea 
-                type="text" 
-                name="content" 
-                id="content" 
-                maxlength="1000" 
-                style="width:350px;" 
-                required
-                value="{{ old('content', $comment->comment_text ?? '') }}"></textarea>
+                <textarea name="content" id="content" maxlength="1000" style="width:350px;" required>{{ old('content', $comment->comment_text ?? '') }}</textarea>
         </div>
         <div style="margin-top:10px;">
             <label>おすすめ度：</label>

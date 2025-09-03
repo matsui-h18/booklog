@@ -10,14 +10,14 @@ class Book extends Model
     use HasFactory;
 
     protected $fillable = [
+        'isbn',
         'title',
         'author',
         'publisher',
     ];
-    
+
     public function comments()
     {
         return $this->hasMany(Comment::class);
     }
 }
-

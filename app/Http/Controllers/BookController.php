@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Book;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Http;
 
 class BookController extends Controller
 {
@@ -21,6 +22,7 @@ class BookController extends Controller
     {
         // リクエストデータをバリデーション
         $validatedData = $request->validate([
+            'isbn' => 'required',
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
             'publisher' => 'required|string|max:255',
@@ -29,13 +31,7 @@ class BookController extends Controller
         // 新しい書籍を作成し保存
         $book = Book::create($validatedData);
         // 書籍一覧ページへリダイレクト
-        return redirect()->route('bookCheck')->with('success', '書籍が正常に作成されました。')->with('book', $book);
-    }
-
-    public function bookCheck()
-    {
-        $success = session('success');
-        $book = session('book');
+        $success = '書籍が正常に作成されました。';
 
         return view('bookCheck', compact('success', 'book'));
     }
@@ -91,6 +87,36 @@ class BookController extends Controller
         $book = Book::findOrFail($id);
         $comments = $book->comments()->orderBy('created_at', 'desc')->paginate(10);
         return view('bookDetail', compact('book', 'comments'));
+    }
+
+    public function booksFetch(Request $request)
+    {
+        $isbn = $request->query('isbn');
+
+        try {
+            // 既に登録済みか確認
+            if (Book::where('isbn', $isbn)->exists()) {
+                return response()->json(['status' => 'exists']);
+            }
+
+            $response = Http::get("https://api.openbd.jp/v1/get", ['isbn' => $isbn]);
+            $data = $response->json();
+
+            if (empty($data[0])) {
+                return response()->json(['status' => 'not_found']);
+            }
+
+            $summary = $data[0]['summary'];
+        } catch (\Throwable $th) {
+            Log::debug($th->getMessage());
+        }
+
+        return response()->json([
+            'status' => 'ok',
+            'title' => $summary['title'] ?? '',
+            'author' => $summary['author'] ?? '',
+            'publisher' => $summary['publisher'] ?? '',
+        ]);
     }
 
     public function destroy($id)
